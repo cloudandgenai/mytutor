@@ -1,0 +1,42 @@
+import { expect, test } from '@playwright/test';
+
+test('a book PDF becomes chapters, lessons to learn, and questions', async ({ page }, info) => {
+  const fits = () => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
+  const shot = (name: string) => page.screenshot({ path: `test-results/${info.project.name}-${name}.png`, fullPage: true });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Sound is on' }).click();
+  await page.locator('input[type=file]').setInputFiles('e2e/fixtures/book.pdf');
+  await page.getByRole('button', { name: 'Add chapter' }).click();
+  await expect(page.getByText('Chapter 7 added: 2 lessons, 3 questions.')).toBeVisible({ timeout: 30_000 });
+  expect(await fits()).toBe(true);
+  await shot('chapters');
+
+  await page.getByRole('button', { name: /^Chapter 7: Sharing and Scaling/ }).click();
+  await page.getByRole('button', { name: /^7.1 Equal Shares/ }).click();
+  expect(await fits()).toBe(true);
+  await shot('lessons');
+  await page.getByRole('button', { name: 'Learn this lesson' }).click();
+  const picture = page.getByAltText('Page 101 of the book');
+  await expect.poll(() => picture.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(500);
+  await expect(page.getByRole('button', { name: 'How many pens are there in all of the boxes?' })).toBeVisible();
+  expect(await fits()).toBe(true);
+  await page.getByLabel('Type to Diya').fill('how many pens are in the boxes?');
+  await page.getByRole('button', { name: 'Send', exact: true }).click();
+  await expect(page.getByRole('log')).toContainText('Here is what this page says about it.');
+  await page.getByLabel('Type to Diya').fill('is 3(x + 2) = 3x + 2?');
+  await page.getByRole('button', { name: 'Send', exact: true }).click();
+  await expect(page.getByRole('log')).toContainText('Not for every value');
+  expect(await fits()).toBe(true);
+  await shot('learn');
+  await page.getByRole('button', { name: 'Next' }).click();
+  await expect(page.getByAltText('Page 102 of the book')).toBeVisible();
+  await page.getByRole('button', { name: 'Next' }).click();
+  await expect(page.locator('.board')).toContainText('24');
+  await page.waitForTimeout(1000);
+  await shot('example');
+  await page.getByRole('button', { name: 'Try the questions' }).click();
+  await page.getByRole('button', { name: /^Expand 5\(x \+ 1\)/ }).click();
+  await expect(page.getByLabel('Your steps')).toBeVisible();
+  await page.getByRole('button', { name: 'Back to chapter' }).click();
+  await expect(page.getByRole('button', { name: /^7.1/ })).toHaveAttribute('aria-expanded', 'true');
+});

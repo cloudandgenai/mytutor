@@ -1,0 +1,274 @@
+# Everything Diya can say. {placeholders} are filled in; maths is spoken in words and shown as symbols.
+# Each list is a set of different wordings: one is not repeated until the others have been used.
+greet:
+  - "Here is our question: {start}. Work it out in your notebook, then show me the page, or type or say your steps."
+  - "Let's try this one: {start}. Take your time. Show me your notebook when you are ready."
+greet_discuss:
+  - "This one is about explaining, so there is no single right line. Tell me your idea first, then we will compare it with the book."
+remember:
+  - "Last time, this kind of question went wrong because {cause}. Keep an eye on that."
+first_step:
+  square_sum: "Squaring means multiplying the bracket by itself. Can you write {start} as two brackets?"
+  square_difference: "Squaring means multiplying the bracket by itself, minus sign included. Can you write {start} as two brackets?"
+  difference_of_squares: "Take the first bracket one term at a time. What do you get when its first term multiplies the second bracket?"
+  product_of_sums: "Take the first bracket one term at a time. What does its first term make with the second bracket?"
+  distribute: "The number or letter outside multiplies everything inside. What is it times the first term?"
+  number_tricks: "Both numbers are the same distance from a round number. Can you write them as that number plus and minus something?"
+  number_split: "One of these numbers is close to a round number. Can you split it into the round number and a small part?"
+  number_square: "Which round number is close to this one? Write it as the round number plus or minus something, then square that."
+  powers: "Write out what each power means, as a long multiplication. What do you see?"
+  equations: "Think of a balance. What can you do to both sides to leave the letter with fewer things around it?"
+  other: "Which part would you deal with first?"
+wrong:
+  - "Your work is fine as far as line {good}. Look at line {line} again."
+  - "Something changed on line {line}. Compare it with the line before."
+  - "Line {line} doesn't match the step above it."
+wrong_first:
+  - "Let's look closely at your first line."
+  - "Compare your first line with the question."
+fix_changed:
+  - "You wrote {wrong}. It should be {right}. So the line is {fixed}."
+  - "This part, {wrong}, should be {right}. That makes the line {fixed}."
+fix_missing:
+  - "{right} is missing. The line should be {fixed}."
+  - "You left out {right}. With it, the line is {fixed}."
+fix_extra:
+  - "{wrong} doesn't belong here. The line should be {fixed}."
+fix_line:
+  - "This line should be {fixed}."
+  - "Here is the right line: {fixed}."
+fix_why:
+  - "{why} Fix that line, then carry on from there."
+  - "{why} Put it right in your work and check it again."
+unfinished:
+  open_brackets: ["Everything is right so far. There are still brackets to open.", "Correct up to here. Which bracket can you open next?"]
+  collect_terms: ["All correct. Some terms are alike, so you can add them together.", "Right so far. Can any of these terms be joined?"]
+  work_out: ["Correct so far. Now work out the multiplication that is left.", "Yes. There is still a product or sum to work out."]
+  find_letter: ["Correct so far. Keep going until the letter is alone.", "Right. What will leave the letter on its own?"]
+  start: ["Write your first step and I'll look at it."]
+unreadable:
+  - "I couldn't read line {line}. {reason} Can you fix it?"
+test_numbers:
+  - "Let's test it with numbers. Take {values}. What does {before} come to?"
+  - "Here is a way to check it yourself. Put in {values}. What do you get for {before}?"
+test_result:
+  - "Yes, {good}. But your line gives {bad}. They should match, so something is off by {gap}."
+picture:
+  - "Let's draw it. Each side of the box is one bracket, and each part is a multiplication. What do the shaded parts add up to?"
+picture_cell:
+  - "Let's draw it as a box. Each part is a row times a column. What goes in the shaded part?"
+picture_right:
+  - "Exactly, {answer}. Now compare that with your line. What needs to change?"
+example_intro:
+  - "Here is a similar one, {problem}. Watch the steps, then go back to yours."
+page_here:
+  - "Here is what this page says about it."
+page_about:
+  - "This page belongs to {title}.{topics}"
+page_again:
+  - "Let's go back to this sentence."
+page_idea:
+  - "Here is the main idea. {idea}"
+page_which:
+  - "Which word or step is unclear? Ask me about it, or ask for an example."
+page_question:
+  - "That is one of the questions in this chapter, so I won't give it away. Open {start} and we will work on it together."
+page_worked:
+  - "{start} comes to {answer}."
+page_equal:
+  - "Yes. {left} and {right} are always equal."
+page_equal_numbers:
+  - "Yes. Both sides come to {value}."
+page_equation:
+  - "That is true only for the right value of {letter}, so it is an equation to solve."
+page_unequal:
+  - "Not for every value. Take {values}. Then {left} gives {one}, but {right} gives {two}."
+page_unequal_numbers:
+  - "No. {left} gives {one}, but {right} gives {two}."
+page_lost:
+  - "I couldn't find that in this chapter. Try a word from the page, or ask me to check a step such as 3(x + 2) = 3x + 6."
+lesson_ideas:
+  square_sum: "A square is the bracket times itself. The two squares come once, and the middle product comes twice."
+  square_difference: "A square is the bracket times itself. The middle product comes twice with a minus, and the last square is plus."
+  difference_of_squares: "When the brackets differ only in the sign, the middle products cancel, and only the two squares are left."
+  product_of_sums: "Each term of the first bracket multiplies each term of the second one. Then add all the products."
+  distribute: "The part outside multiplies every term inside the bracket."
+  number_tricks: "Write both numbers around the same round number. One is a little more and the other a little less, so the middle parts cancel."
+  number_split: "Split a hard number into easy parts, multiply each part, then add."
+  number_square: "Write the number as a round number plus or minus a small one, then square that."
+  powers: "A power says how many times to use the number in a multiplication."
+  equations: "An equation is a balance. Whatever you do to one side, you must do to the other."
+  other: "Open the brackets first, then join the terms that are alike."
+lesson_intro:
+  - "Let's see the idea in an example, {problem}. Watch each step."
+lesson_end:
+  - "That is the idea at work. Now choose a question from this lesson and try it yourself."
+example_end:
+  - "Now do the same thing with your line."
+reminder:
+  - "Here's the idea behind it. {why}"
+together:
+  - "Let's do this step together. {before} is the same as {next}. Copy that, then try the line after it."
+  - "One more step. From {before} we get {next}. Can you see what was multiplied?"
+  - "Going on, {before} becomes {next}. Try the next line yourself."
+together_last:
+  - "Let's finish it together. It comes to {next}. Read it once more, and tell me which part is new to you."
+  - "The last line is {next}. Cover it, and see if you can write it again without looking."
+  - "We have reached {next}. Write the whole thing out once from the top, then I'll check it."
+praise:
+  - "Yes, that's it."
+  - "Exactly right."
+  - "Correct. Nicely done."
+  - "That's right."
+not_quite:
+  - "Not quite. Try it once more."
+  - "Close, but not yet. Have another go."
+tell:
+  - "It is {answer}."
+fixed:
+  - "Yes, that repairs it. Carry on from there."
+  - "That's right now. What comes next?"
+correct:
+  - "All your steps are correct. Let me ask you a little about it."
+  - "Correct from start to finish. Now tell me about your thinking."
+correct_short:
+  - "Every step is correct. Well worked out."
+oral:
+  predict: ["If {letter} is zero, what is left of your answer?"]
+  round_number: ["How would you write {number} using a round number, to make this easier?"]
+  spot: ["A friend got {wrong} for the same question. Is that right or wrong?"]
+  spot_why: ["Why is it wrong?"]
+  transfer: ["Now try this one in your head or on paper: {start}. What do you get?"]
+spot_answer:
+  - "The friend slipped because {cause}."
+summary_understood:
+  - "You solved it and explained it. That one is yours."
+summary_practice:
+  - "Your working is right. The explaining part needs a bit more practice, so let's meet this kind of question again."
+summary_journey:
+  - "At first {cause}, and you put it right."
+discuss_answer:
+  - "Thank you. Here is what the book says. Does your idea match it?"
+no_book_answer:
+  - "The book doesn't give an answer for this one. Talk it over with someone at home or in class."
+book:
+  - "The book talks about this on page {page}."
+book_none:
+  - "I couldn't find a part of the book that fits. Ask me with other words."
+done:
+  - "We have finished this one. Pick another question when you are ready."
+lost:
+  - "I didn't catch the maths in that. Do you want a hint, a picture or an example?"
+  - "I'm not sure what you mean. You can say a step, or pick one of these."
+
+# cause: finishes "it went wrong because ..."; nudge: a pointer, not the answer; why: the idea; ideas: words that show understanding
+mistakes:
+  square_each_part:
+    cause: "each part was squared on its own and the middle part was lost"
+    nudge: ["You squared each part, and those squares are right. But is that everything the bracket makes when it multiplies itself?"]
+    why: "A square is the bracket times itself. Every term in the first bracket meets every term in the second, so there are four products, not two."
+    ideas: [[middle], [twice], [double], [two, products], [four], [missing], [2ab], [multiply, itself], [multiplied, itself], [cross], [both, brackets]]
+  middle_not_doubled:
+    cause: "the middle product was counted only once"
+    nudge: ["Your middle term has the right letters. How many times does that product appear?"]
+    why: "The middle product comes twice: first term times second, and second term times first."
+    ideas: [[twice], [double], [two, times], [once], [2], [again]]
+  middle_sign:
+    cause: "the sign of the middle term was switched"
+    nudge: ["Check the sign in front of the middle term."]
+    why: "The middle term is made from one term of each kind, so it takes the sign inside the bracket."
+    ideas: [[sign], [minus], [plus], [negative], [positive]]
+  last_square_negative:
+    cause: "the last square was given a minus sign"
+    nudge: ["Look at the last term. What is a minus number times a minus number?"]
+    why: "The last term is minus times minus, which is plus. A square is never negative."
+    ideas: [[sign], [minus], [plus], [positive], [negative]]
+  first_and_last_only:
+    cause: "only the first terms and the last terms were multiplied"
+    nudge: ["You multiplied first with first and last with last. Which pairs haven't met yet?"]
+    why: "Each term of the first bracket multiplies each term of the second bracket. Two terms and two terms make four products."
+    ideas: [[four], [every], [each], [all], [middle], [cross], [missing]]
+  first_term_only:
+    cause: "only the first term in the bracket was multiplied"
+    nudge: ["The outside part multiplied the first term. What about the others?"]
+    why: "The outside part multiplies everything in the bracket, not only the first term."
+    ideas: [[both], [every], [each], [all], [second], [whole], [everything]]
+  minus_not_shared:
+    cause: "the minus sign reached only the first term"
+    nudge: ["There is a minus before the bracket. Which terms does it change?"]
+    why: "A minus before a bracket changes the sign of every term inside it."
+    ideas: [[every], [each], [all], [both], [sign]]
+  number_not_powered:
+    cause: "the power was given to the letter but not to the number"
+    nudge: ["The letter got the power. Did the number get it too?"]
+    why: "The whole product is multiplied by itself, so the number is squared as well as the letter."
+    ideas: [[number], [both], [whole], [squared, too]]
+  power_as_times:
+    cause: "a power was read as a multiplication"
+    nudge: ["What does the small raised number tell you to do?"]
+    why: "A power says how many times to use the number in a multiplication. Three squared is three times three, not three times two."
+    ideas: [[itself], [times], [multiply]]
+  powers_multiplied:
+    cause: "the powers were multiplied instead of added"
+    nudge: ["Write both powers out as long multiplications. How many letters are there altogether?"]
+    why: "When you multiply powers of the same letter, you are joining two rows of that letter, so the powers add."
+    ideas: [[add], [added], [plus], [count]]
+  unlike_terms_joined:
+    cause: "two different kinds of term were added together"
+    nudge: ["Are those two terms the same kind?"]
+    why: "Only like terms can be joined. Five a and three b stay separate, like five pens and three books."
+    ideas: [[different], [like], [same], [unlike], [separate]]
+  sign_slip:
+    cause: "one sign was switched"
+    nudge: ["Check the sign of {term}."]
+    why: "Plus times minus is minus, and minus times minus is plus."
+    ideas: [[sign], [minus], [plus]]
+  number_slip:
+    cause: "one number was worked out wrongly"
+    nudge: ["The letters are right, but check the number in {term}."]
+    why: "Multiply the numbers first, then the letters, then join like terms."
+    ideas: [[number], [multiply], [times], [add]]
+  power_slip:
+    cause: "a power was dropped or changed"
+    nudge: ["Look at the power in {term}."]
+    why: "When a term multiplies itself, both its number and its letter are squared."
+    ideas: [[square], [squared], [power]]
+  missing_term:
+    cause: "one term went missing"
+    nudge: ["Count your products. One of them didn't make it to this line."]
+    why: "Every product has to appear on the next line, or be joined with a like term."
+    ideas: [[missing], [term], [forgot], [left]]
+  extra_term:
+    cause: "one extra term appeared"
+    nudge: ["Where did {term} come from?"]
+    why: "Each term on a line must come from the line before."
+    ideas: [[extra], [term]]
+  arithmetic_slip:
+    cause: "one sum or product was worked out wrongly"
+    nudge: ["The method can still work. Do the arithmetic on this line once more."]
+    why: "Split the numbers into easy parts, work out each part, then put them together."
+    ideas: [[sum], [multiply], [add], [subtract], [number]]
+  unbalanced:
+    cause: "the two sides were not changed in the same way"
+    nudge: ["What did you do to one side? Did the other side get the same?"]
+    why: "An equation is a balance. Whatever you do to one side, you must do to the other."
+    ideas: [[both], [same], [side], [balance]]
+  unknown:
+    cause: "a step didn't follow from the one before"
+    nudge: ["Take this step more slowly. Do one small thing per line, so we can see where it changes."]
+    why: "Doing one small step on each line makes it easy to check."
+    ideas: [[step], [line]]
+
+# A worked example of the same type, with different numbers.
+examples:
+  square_sum: {problem: "(x + 5)^2", steps: ["(x + 5)(x + 5)", "x^2 + 5x + 5x + 25", "x^2 + 10x + 25"]}
+  square_difference: {problem: "(y - 4)^2", steps: ["(y - 4)(y - 4)", "y^2 - 4y - 4y + 16", "y^2 - 8y + 16"]}
+  difference_of_squares: {problem: "(m + 6)(m - 6)", steps: ["m^2 - 6m + 6m - 36", "m^2 - 36"]}
+  product_of_sums: {problem: "(x + 2)(y + 7)", steps: ["x(y + 7) + 2(y + 7)", "xy + 7x + 2y + 14"]}
+  distribute: {problem: "4(m + 6)", steps: ["4m + 4 × 6", "4m + 24"]}
+  number_tricks: {problem: "51 × 49", steps: ["(50 + 1)(50 - 1)", "50^2 - 1^2", "2500 - 1", "2499"]}
+  number_split: {problem: "2146 × 11", steps: ["2146 × (10 + 1)", "2146 × 10 + 2146 × 1", "21460 + 2146", "23606"]}
+  number_square: {problem: "52^2", steps: ["(50 + 2)^2", "50^2 + 2 × 50 × 2 + 2^2", "2500 + 200 + 4", "2704"]}
+  powers: {problem: "(2m)^3", steps: ["2m × 2m × 2m", "8m^3"]}
+  equations: {problem: "3y + 4 = 19", steps: ["3y = 15", "y = 5"]}
+  other: {problem: "2(m + 1) + m", steps: ["2m + 2 + m", "3m + 2"]}

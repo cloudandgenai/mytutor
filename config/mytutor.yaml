@@ -1,0 +1,49 @@
+# MyTutor settings. Override any value with an environment variable: MYTUTOR__SECTION__KEY=value
+# Switch to an LLM later:  engines.tutor: llm   and / or   engines.photo: llm
+engines:
+  tutor: offline          # offline = written rules and phrases | llm = an LLM rewords Diya and handles open questions
+  photo: offline          # offline = local handwriting model    | llm = an LLM reads the photo
+
+teaching:
+  corrections: show       # show = mark the mistake and give the right line | hint = ask a leading question first
+
+llm:                      # used only by an engine set to llm; if a call fails, the offline engine answers
+  api_key_env: ANTHROPIC_API_KEY
+  tutor_model: claude-haiku-5-5
+  photo_model: claude-sonnet-5-6
+  effort: low
+  max_tokens: 4000
+  timeout_s: 30
+
+server:
+  host: 127.0.0.1         # 0.0.0.0 lets a phone on your Wi-Fi connect (start.bat phone sets this)
+  port: 8020              # 8000 is often taken by other projects
+  open_browser: true
+  https: false            # a phone needs https for the microphone
+  max_upload_mb: 40
+
+paths:
+  database: data/mytutor.db
+  books: data/books
+  content: content
+  web: web/dist
+  certificates: data/certs
+  speech_models: data/models/speech   # served to the browser, so the phone needs no internet either
+
+handwriting:
+  model_folder: data/models/pix2text-mfr-1.5
+  threads: 2
+  max_tokens: 120
+  sure_from: 0.9          # below this the app asks the student to check the line
+  give_up_below: 0.1      # below this the line is taken as words or a drawing and skipped
+  max_lines: 14
+  min_sharpness: 8
+  min_brightness: 60
+
+speech:                   # runs in the browser
+  listen_model: onnx-community/whisper-base.en
+  listen_dtype: q8
+  voice: browser          # browser = the device's own voice | kokoro = a more natural voice (about 90 MB, once)
+  kokoro_voice: af_heart
+  rate: 0.95
+  max_seconds: 30
